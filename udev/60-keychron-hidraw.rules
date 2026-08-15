@@ -1,0 +1,15 @@
+# Доступ к hidraw-ноде Keychron K3 v2 (K3E3) без root.
+#
+# В стоковой прошивке клавиатура представляется как Apple 05AC:024F и по USB,
+# и по Bluetooth. Матчить по ATTRS{idVendor} нельзя: у Bluetooth-родителя таких
+# атрибутов нет. Поэтому матчим по имени HID-устройства вида ШИНА:VID:PID.*,
+# где 0003 -- USB, 0005 -- Bluetooth.
+#
+# Установка:
+#   sudo cp 60-keychron-hidraw.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload-rules
+#   sudo udevadm trigger --subsystem-match=hidraw
+# После этого переподключить клавиатуру (или перезагрузить bluetooth).
+
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", KERNELS=="0003:05AC:024F.*", MODE="0660", GROUP="plugdev", TAG+="uaccess"
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", KERNELS=="0005:05AC:024F.*", MODE="0660", GROUP="plugdev", TAG+="uaccess"

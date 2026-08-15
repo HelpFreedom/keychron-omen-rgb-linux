@@ -1,0 +1,37 @@
+[Unit]
+Description=OMEN keyboard backlight driven by the wallpaper palette
+Documentation=file:@PROJECT_DIR@/docs/research-omen.md
+After=multi-user.target
+
+[Service]
+Type=simple
+
+# Управление идёт через /proc/acpi/call, а он доступен только root. Поэтому
+# сервис системный и работает от root: так пользователю не нужен ни sudo, ни
+# права на этот файл. Раздавать их было бы опаснее -- через /proc/acpi/call
+# вызывается ЛЮБОЙ метод ACPI, то есть это фактически права root мимо sudo.
+#
+# Это шаблон. Реальный юнит собирает install-omen.sh, подставляя пути.
+
+ExecStartPre=@MODPROBE@ acpi_call
+ExecStart=@PYTHON@ @PROJECT_DIR@/omenlight.py animate \
+    --watch \
+    --wait-for-palette \
+    --colors-json @COLORS_JSON@ \
+    --mode @MODE@ \
+    --fps @FPS@ \
+    --min-time @MIN_TIME@ \
+    --max-time @MAX_TIME@ \
+    --brightness @BRIGHTNESS@
+
+Restart=on-failure
+RestartSec=10
+
+# Сервису нужен ровно один файл на чтение и /proc/acpi/call на запись.
+ProtectHome=read-only
+ProtectSystem=strict
+PrivateTmp=yes
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

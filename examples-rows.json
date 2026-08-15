@@ -1,0 +1,9 @@
+{
+  "default": "#000000",
+  "escape": "#ff0000",
+  "back_tick": "#ff8000",
+  "tab": "#ffff00",
+  "caps_lock": "#00ff00",
+  "left_shift": "#0080ff",
+  "left_control": "#ff00ff"
+}

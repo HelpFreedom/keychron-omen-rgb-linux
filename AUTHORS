@@ -1,0 +1,32 @@
+Авторы / Authors
+================
+
+Black Triangle — идея, постановка задачи, все проверки на живом железе,
+                 владелец репозитория.
+                 Idea, requirements, all testing on real hardware,
+                 repository owner.
+
+Claude (Anthropic) — разбор протоколов, код, документация.
+                     Protocol reverse engineering, code, documentation.
+
+
+Заимствования / Third-party code
+================================
+
+Протокол подсветки Keychron портирован из проекта OpenRGB,
+Controllers/KeychronKeyboardController/ (автор Morgan Guimard),
+распространяемого под GPL-2.0-or-later.
+
+The Keychron backlight protocol is ported from OpenRGB,
+Controllers/KeychronKeyboardController/ (by Morgan Guimard),
+licensed GPL-2.0-or-later.
+
+    https://gitlab.com/CalcProgrammer1/OpenRGB
+
+Протокол подсветки HP OMEN разобран самостоятельно, по таблице ACPI
+конкретной машины. Формат совпал с описанием из документа Keychron,
+приложенного к issue #1790 проекта OpenRGB, и с реализацией в
+hp-omen-wmi, но код заимствован не был.
+
+The HP OMEN backlight protocol was reverse engineered independently from
+the machine's own ACPI tables. No code was copied.
