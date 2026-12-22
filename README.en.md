@@ -2,6 +2,13 @@
 
 *[Русская версия](README.md) — the Russian README is the primary one.*
 
+<p>
+  <a href="https://www.youtube.com/@Black_Triangle"><img src=".github/channels/youtube.svg" alt="YouTube · Black Triangle" width="132" height="36"></a>
+  <a href="https://t.me/black_triangle_tg"><img src=".github/channels/telegram.svg" alt="Telegram · Black Triangle" width="132" height="36"></a>
+  <a href="https://max.ru/black_triangle_tg"><img src=".github/channels/max.svg" alt="MAX · Black Triangle" width="132" height="36"></a>
+  <a href="https://vkvideo.ru/@club236684424"><img src=".github/channels/vk-video-en.svg" alt="VK Video · Black Triangle" width="132" height="36"></a>
+</p>
+
 Change the wallpaper, and the keyboard backlight follows. Colours come from
 the [pywal](https://github.com/dylanaraps/pywal) palette — the same one that
 themes your terminal, Telegram and browser.
